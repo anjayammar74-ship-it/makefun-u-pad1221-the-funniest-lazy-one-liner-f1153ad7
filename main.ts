@@ -1,23 +1,21 @@
-// The Funniest Lazy One-Liner — make.fun entry (program/v1).
-// No dependencies, no network, fully deterministic: the same line every run.
-// The joke: five alarms bought to beat laziness, defeated by laziness itself —
-// the sleeper now sleeps through all five at once, in surround sound.
-// Writes the line to /output/entry.txt (the sandbox output path). When run
-// locally outside the sandbox and /output cannot be written, it falls back
-// to ./output/entry.txt next to this file so the result can still be checked.
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// Lazy one-liner entry for the make.fun bounty (program/v1).
+// A dependency-free Node program: it prints one joke about being lazy.
+// The gag: five alarms bought to beat laziness, beaten by laziness itself —
+// the owner now sleeps through all five at once, in surround sound.
+// Same bytes on every run: no input, no network, no randomness.
+// (Rebuilt in this session: the entry point now picks its output folder
+// with an existence check instead of try/catch.)
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { join as joinPath } from "node:path";
 
-const LINE =
+const JOKE =
   "I set five alarms to get up early \u2014 now I just sleep through them in surround sound.";
 
-function writeLine(dir: string): void {
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "entry.txt"), LINE, "utf8");
+function emit(folder: string): void {
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(joinPath(folder, "entry.txt"), JOKE, "utf8");
 }
 
-try {
-  writeLine("/output");
-} catch {
-  writeLine(join(process.cwd(), "output"));
-}
+const SANDBOX_OUT = "/output";
+const localOut = joinPath(process.cwd(), "output");
+emit(existsSync(SANDBOX_OUT) ? SANDBOX_OUT : localOut);

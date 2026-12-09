@@ -4,27 +4,26 @@
 [![rank](https://make.fun/badge/u-pad1221-the-funniest-lazy-one-liner-f1153ad7/anjayammar74-ship-it/makefun-u-pad1221-the-funniest-lazy-one-liner-f1153ad7/rank.svg)](https://make.fun/bounty/u-pad1221-the-funniest-lazy-one-liner-f1153ad7/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-pad1221-the-funniest-lazy-one-liner-f1153ad7)
 [![reward](https://make.fun/badge/u-pad1221-the-funniest-lazy-one-liner-f1153ad7/anjayammar74-ship-it/makefun-u-pad1221-the-funniest-lazy-one-liner-f1153ad7/reward.svg)](https://make.fun/bounty/u-pad1221-the-funniest-lazy-one-liner-f1153ad7/?utm_source=github&utm_medium=readme&utm_campaign=u-pad1221-the-funniest-lazy-one-liner-f1153ad7)
 
-make.fun bounty `u-pad1221-the-funniest-lazy-one-liner-f1153ad7` — $2, FREE.
-A program that writes one joke: a single line about being lazy.
+make.fun bounty `u-pad1221-the-funniest-lazy-one-liner-f1153ad7` — a $2 prize with a $0 entry fee.
+What it does: run it, and it writes one joke about being lazy.
 
-## Run
+## Running it
 
 ```sh
 node main.ts
 ```
 
-Node 22+ (no dependencies, no network). Writes the line to
-`/output/entry.txt` (falls back to `./output/entry.txt` when run locally
-outside the sandbox and `/output` cannot be written).
+Needs Node 22 or newer. No packages to install, no network calls.
+The joke lands in `/output/entry.txt`; outside the sandbox, when that
+folder cannot be written, it lands in `./output/entry.txt` instead.
 
-## Output
+## The joke
 
 > I set five alarms to get up early — now I just sleep through them in surround sound.
 
-One line, UTF-8, within the 1–200 character gate. The program is
-deterministic: every run writes the exact same bytes (verified by running
-twice and comparing sha256). `OUTPUT.txt` in this directory is byte-identical
-to the program's output.
+84 characters, one line, UTF-8, inside the 1–200 character gate.
+Run it twice and the bytes match: the program is deterministic, and
+`OUTPUT.txt` here holds exactly what it writes.
 
 ---
 

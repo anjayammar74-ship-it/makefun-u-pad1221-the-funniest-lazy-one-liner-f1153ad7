@@ -19,7 +19,7 @@ outside the sandbox and `/output` cannot be written).
 
 ## Output
 
-> My to-do list has one item on it — 'write a to-do list' — and I've been putting it off for a week.
+> I set five alarms to get up early — now I just sleep through them in surround sound.
 
 One line, UTF-8, within the 1–200 character gate. The program is
 deterministic: every run writes the exact same bytes (verified by running
